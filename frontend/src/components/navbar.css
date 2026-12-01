@@ -144,3 +144,18 @@
 .invite-btn:active {
   transform: translateY(0);
 }
+/* Compact navbar on small screens */
+@media (max-width: 760px) {
+  .nav-icon-link { display: none; }
+  .nav-logo { font-size: 1.2rem; padding: 0 8px; }
+  .nav-item { padding: 8px 12px; font-size: 0.9rem; }
+  .invite-btn { padding: 8px 14px; font-size: 0.85rem; }
+}
+
+@media (max-width: 560px) {
+  .glass-navbar { padding: 6px; max-width: calc(100vw - 16px); }
+  .nav-container { gap: 6px; }
+  .nav-logo, .nav-actions { display: none !important; }
+  .nav-links { gap: 2px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-item { padding: 8px 10px; font-size: 0.82rem; white-space: nowrap; }
+}

@@ -1,190 +1,105 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import api from '../api';
 import { useToast } from '../context/ToastContext';
 
+const ROLES = [
+  { id: 'all', label: 'All' },
+  { id: 'user', label: 'Everyone' },
+  { id: 'admin', label: 'Staff' },
+];
+
+const CATEGORY_ORDER = ['Security', 'Setup', 'Moderation', 'Tickets', 'Giveaways', 'Economy', 'Casino', 'Levels', 'Utility'];
+
 const CommandsList = () => {
-    const [commands, setCommands] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [searchTerm, setSearchTerm] = useState('');
-    const [filterRole, setFilterRole] = useState('all');
-    const { addToast } = useToast();
+  const [commands, setCommands] = useState([]);
+  const [live, setLive] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [role, setRole] = useState('all');
+  const [category, setCategory] = useState('All');
+  const { addToast } = useToast();
 
-    useEffect(() => {
-        const fetchCommands = async () => {
-            try {
-                await new Promise(resolve => setTimeout(resolve, 800));
-                const data = await api.getCommands();
-                setCommands(data);
-            } catch (error) {
-                console.error("Failed to fetch commands", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchCommands();
-    }, []);
-
-    const filteredCommands = commands.filter(cmd => {
-        const matchesSearch = cmd.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            cmd.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            (cmd.category && cmd.category.toLowerCase().includes(searchTerm.toLowerCase()));
-
-        const matchesRole = filterRole === 'all' || cmd.role === filterRole;
-
-        return matchesSearch && matchesRole;
+  useEffect(() => {
+    let alive = true;
+    api.getCommands().then(({ commands: list, live: isLive }) => {
+      if (!alive) return;
+      setCommands(list.filter((c) => c.role !== 'owner'));
+      setLive(isLive);
+      setLoading(false);
     });
+    return () => { alive = false; };
+  }, []);
 
-    const getRoleBadge = (role) => {
-        switch (role) {
-            case 'admin':
-                return { text: '🛡️ Admin', color: '#ef4444', bg: 'rgba(239, 68, 68, 0.15)' };
-            case 'owner':
-                return { text: '👑 Owner', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' };
-            default:
-                return { text: '👤 Usuario', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)' };
-        }
-    };
+  const categories = useMemo(() => {
+    const present = new Set(commands.map((c) => c.category));
+    return ['All', ...CATEGORY_ORDER.filter((c) => present.has(c))];
+  }, [commands]);
 
-    const getCategoryColor = (category) => {
-        const colors = {
-            'Economy': '#10b981',
-            'Casino': '#f59e0b',
-            'Moderation': '#ef4444',
-            'Owner': '#f59e0b',
-            'Levels': '#8b5cf6',
-            'Giveaways': '#ec4899',
-            'Tickets': '#06b6d4',
-            'Music': '#3b82f6',
-            'Utility': '#6b7280'
-        };
-        return colors[category] || '#5865F2';
-    };
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return commands
+      .filter((c) => role === 'all' || c.role === role)
+      .filter((c) => category === 'All' || c.category === category)
+      .filter((c) => !q || `${c.name} ${c.usage} ${c.description} ${c.category}`.toLowerCase().includes(q))
+      .sort((a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) || a.name.localeCompare(b.name));
+  }, [commands, role, category, search]);
 
-    return (
-        <div className="animate-fade-in">
-            <div className="glass-card" style={{ marginBottom: '24px' }}>
-                <h1 className="text-gradient" style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Commands</h1>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: '20px' }}>
-                    {commands.length} comandos disponibles. Click para copiar.
-                </p>
+  const copy = (name) => {
+    navigator.clipboard?.writeText(name);
+    addToast(`Copied ${name}`);
+  };
 
-                {/* Filtros */}
-                <div style={{ display: 'flex', gap: '12px', marginBottom: '16px', flexWrap: 'wrap' }}>
-                    {['all', 'user', 'admin', 'owner'].map((role) => (
-                        <button
-                            key={role}
-                            onClick={() => setFilterRole(role)}
-                            style={{
-                                padding: '8px 16px',
-                                borderRadius: '20px',
-                                border: filterRole === role ? '2px solid #5865F2' : '1px solid rgba(255,255,255,0.1)',
-                                background: filterRole === role ? 'rgba(88, 101, 242, 0.2)' : 'rgba(255,255,255,0.05)',
-                                color: filterRole === role ? '#5865F2' : 'var(--text-secondary)',
-                                fontSize: '0.85rem',
-                                fontWeight: '500',
-                                cursor: 'pointer',
-                                transition: 'all 0.2s'
-                            }}
-                        >
-                            {role === 'all' ? '🔍 All' :
-                                role === 'user' ? '👍 User' :
-                                    role === 'admin' ? '🛡️ Admin' : '👑 Owner'}
-                        </button>
-                    ))}
-                </div>
-
-                <input
-                    type="text"
-                    placeholder="Buscar comandos..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    style={{
-                        width: '100%',
-                        padding: '16px',
-                        borderRadius: '16px',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                        background: 'rgba(255,255,255,0.05)',
-                        color: 'white',
-                        fontSize: '1rem',
-                        outline: 'none',
-                        transition: 'all 0.2s'
-                    }}
-                    onFocus={(e) => e.target.style.background = 'rgba(255,255,255,0.1)'}
-                    onBlur={(e) => e.target.style.background = 'rgba(255,255,255,0.05)'}
-                />
-            </div>
-
-            <div className="bento-grid">
-                {loading ? (
-                    [1, 2, 3, 4].map(i => (
-                        <div key={i} className="glass-card skeleton-card shimmer-sweep" />
-                    ))
-                ) : filteredCommands.map((cmd, index) => {
-                    const roleBadge = getRoleBadge(cmd.role);
-                    const categoryColor = getCategoryColor(cmd.category);
-
-                    return (
-                        <div
-                            key={index}
-                            className="glass-card"
-                            style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
-                            onClick={() => {
-                                navigator.clipboard.writeText(cmd.name.split(' ')[0]);
-                                addToast(`Copiado: ${cmd.name.split(' ')[0]}`);
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
-                                <code style={{
-                                    background: 'rgba(88, 101, 242, 0.2)',
-                                    color: '#5865F2',
-                                    padding: '6px 12px',
-                                    borderRadius: '8px',
-                                    fontWeight: 'bold',
-                                    border: '1px solid rgba(88, 101, 242, 0.3)',
-                                    fontSize: '0.9rem'
-                                }}>
-                                    {cmd.name}
-                                </code>
-                                <span style={{
-                                    background: roleBadge.bg,
-                                    color: roleBadge.color,
-                                    padding: '4px 10px',
-                                    borderRadius: '12px',
-                                    fontSize: '0.75rem',
-                                    fontWeight: '600',
-                                    border: `1px solid ${roleBadge.color}30`
-                                }}>
-                                    {roleBadge.text}
-                                </span>
-                            </div>
-
-                            <p style={{ color: 'var(--text-secondary)', lineHeight: '1.5', margin: 0 }}>
-                                {cmd.description}
-                            </p>
-
-                            {cmd.category && (
-                                <span style={{
-                                    color: categoryColor,
-                                    fontSize: '0.75rem',
-                                    fontWeight: '500',
-                                    opacity: 0.8
-                                }}>
-                                    {cmd.category}
-                                </span>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
-
-            {!loading && filteredCommands.length === 0 && (
-                <div className="glass-card" style={{ textAlign: 'center', padding: '40px' }}>
-                    <p style={{ color: 'var(--text-secondary)' }}>No se encontraron comandos</p>
-                </div>
-            )}
+  return (
+    <div className="animate-fade-in">
+      <div className="glass-card" style={{ marginBottom: '16px' }}>
+        <h1 className="text-gradient" style={{ fontSize: '2.2rem', marginBottom: '8px' }}>Commands</h1>
+        <p className="muted" style={{ margin: '0 0 18px' }}>
+          {commands.length} commands · every one works as a <b>/slash</b> command or with the <b>!</b> prefix. Click to copy.
+        </p>
+        <input
+          className="search-input"
+          type="text"
+          placeholder="Search commands…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <div className="chip-row" style={{ marginTop: '14px' }}>
+          {ROLES.map((r) => (
+            <button key={r.id} className={`chip ${role === r.id ? 'active' : ''}`} onClick={() => setRole(r.id)}>{r.label}</button>
+          ))}
         </div>
-    );
+        <div className="chip-row" style={{ marginTop: '10px' }}>
+          {categories.map((c) => (
+            <button key={c} className={`chip ${category === c ? 'active' : ''}`} onClick={() => setCategory(c)}>{c}</button>
+          ))}
+        </div>
+        {!live && !loading && (
+          <p className="notice" style={{ marginTop: '14px', marginBottom: 0 }}>Bot offline — showing the bundled command list.</p>
+        )}
+      </div>
+
+      <div className="bento-grid">
+        {loading
+          ? [1, 2, 3].map((i) => <div key={i} className="glass-card skeleton-card shimmer-sweep" />)
+          : filtered.map((cmd) => (
+            <button key={cmd.name} type="button" className="glass-card cmd-card" onClick={() => copy(cmd.name)}>
+              <div className="cmd-head">
+                <span className="cmd-name">{cmd.name}</span>
+                <span className={`role-tag ${cmd.role}`}>{cmd.role === 'admin' ? 'Staff' : 'Everyone'} · {cmd.category}</span>
+              </div>
+              <p className="cmd-desc">{cmd.description}</p>
+              <span className="cmd-usage">{cmd.usage}</span>
+            </button>
+          ))}
+      </div>
+
+      {!loading && filtered.length === 0 && (
+        <div className="glass-card" style={{ textAlign: 'center', padding: '40px' }}>
+          <p className="muted" style={{ margin: 0 }}>No commands match.</p>
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default CommandsList;

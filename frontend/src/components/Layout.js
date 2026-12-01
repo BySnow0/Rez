@@ -5,17 +5,20 @@ import ParticlesBackground from './ParticlesBackground';
 import CustomCursor from './CustomCursor';
 import './Layout.css';
 
+// Brief intro, shown once per browser session.
+const INTRO_MS = 900;
+
 const Layout = ({ children }) => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !sessionStorage.getItem('rez-intro-seen'));
 
   useEffect(() => {
-    // Fake loading for 3 seconds on initial mount
+    if (!isLoading) return undefined;
     const timer = setTimeout(() => {
+      sessionStorage.setItem('rez-intro-seen', '1');
       setIsLoading(false);
-    }, 3000);
-
+    }, INTRO_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [isLoading]);
 
   return (
     <div className="layout-container">
@@ -29,11 +32,8 @@ const Layout = ({ children }) => {
             <header className="layout-header">
               <Navbar />
             </header>
-
             <main className="layout-content">
-              <div className="content-wrapper">
-                {children}
-              </div>
+              <div className="content-wrapper">{children}</div>
             </main>
           </div>
         </>

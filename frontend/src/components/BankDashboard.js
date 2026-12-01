@@ -1,143 +1,77 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import api from '../api';
+import usePoll from '../hooks/usePoll';
+
+const medals = ['🥇', '🥈', '🥉'];
 
 const BankDashboard = () => {
-  const [bankData, setBankData] = useState({
-    totalUsers: 0,
-    totalCoins: 0,
-    averageBalance: 0,
-    topUsers: []
-  });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    const fetchBankData = async () => {
-      try {
-        setError(false);
-        const data = await api.getBankData();
-        setBankData(data);
-      } catch (err) {
-        console.error('Error loading bank data:', err);
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBankData();
-    // Refresh every 10 seconds for live economy updates
-    const interval = setInterval(fetchBankData, 10000);
-    return () => clearInterval(interval);
-  }, []);
+  const { data, error, loading } = usePoll(api.getBankData, 15000);
 
   if (loading) {
     return (
-      <div className="animate-fade-in">
-        <div className="glass-card shimmer-sweep skeleton-card" style={{ height: '120px', marginBottom: '24px' }} />
-        <div className="bento-grid">
-          {[1, 2, 3, 4].map(i => (
-            <div key={i} className="glass-card skeleton-card shimmer-sweep" />
-          ))}
-        </div>
+      <div className="animate-fade-in bento-grid">
+        <div className="glass-card shimmer-sweep skeleton-card" />
+        <div className="glass-card shimmer-sweep skeleton-card" />
       </div>
     );
   }
 
-  if (error) {
+  if (error && !data) {
     return (
       <div className="animate-fade-in">
-        <div className="glass-card" style={{ textAlign: 'center', padding: '60px 24px' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '16px' }}>⚠️</div>
-          <h2 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>Bot Offline</h2>
-          <p style={{ color: 'var(--text-secondary)' }}>
-            Could not connect to the API. Make sure the bot is running.
-          </p>
+        <div className="glass-card" style={{ textAlign: 'center', padding: '56px 24px' }}>
+          <h2 style={{ marginBottom: '8px' }}>Bot offline</h2>
+          <p className="muted" style={{ margin: 0 }}>Economy stats appear when the bot is running.</p>
         </div>
       </div>
     );
   }
 
-  const medals = ['🥇', '🥈', '🥉'];
-
   return (
-    <div className="animate-fade-in">
-      <div className="glass-card" style={{ marginBottom: '24px', textAlign: 'center' }}>
-        <h1 className="text-gradient" style={{ fontSize: '2.5rem', marginBottom: '8px' }}>Global Economy</h1>
-        <p style={{ color: 'var(--text-secondary)' }}>Real-time banking statistics from all servers.</p>
+    <div className="animate-fade-in bento-grid">
+      <div className="glass-card">
+        <h1 className="text-gradient" style={{ fontSize: '2.2rem', marginBottom: '8px' }}>Economy</h1>
+        <p className="muted" style={{ margin: 0 }}>
+          One wallet across every server. Earn with <span className="cmd-chip" style={{ margin: 0 }}>/work</span>{' '}
+          <span className="cmd-chip" style={{ margin: 0 }}>/daily</span>, spend it in the shop or the casino.
+        </p>
       </div>
 
-      <div className="bento-grid">
-        <div className="glass-card">
-          <div style={{ fontSize: '2rem', marginBottom: '8px' }}>💰</div>
-          <div style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text-primary)' }}>
-            {bankData.totalCoins.toLocaleString()}
+      <div className="glass-card">
+        <div className="stat-row">
+          <div className="stat-tile">
+            <div className="stat-number">${data.totalCoins.toLocaleString()}</div>
+            <div className="stat-caption">In circulation</div>
           </div>
-          <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '4px' }}>
-            Total Circulating Coins
+          <div className="stat-tile">
+            <div className="stat-number">${Math.round(data.averageBalance).toLocaleString()}</div>
+            <div className="stat-caption">Average wallet</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-number">{data.totalUsers.toLocaleString()}</div>
+            <div className="stat-caption">Wallets</div>
           </div>
         </div>
+      </div>
 
-        <div className="glass-card">
-          <div style={{ fontSize: '2rem', marginBottom: '8px' }}>📊</div>
-          <div style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text-primary)' }}>
-            {Math.round(bankData.averageBalance).toLocaleString()}
+      <div className="glass-card">
+        <h3 className="section-title">Richest users</h3>
+        {data.topUsers.length === 0 ? (
+          <p className="muted" style={{ textAlign: 'center', margin: '12px 0' }}>Nobody has earned anything yet.</p>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {data.topUsers.map((u, i) => (
+              <div key={u.id} className="leader-row">
+                <span className="who">
+                  <span style={{ width: '26px', textAlign: 'center' }}>{medals[i] || `#${i + 1}`}</span>
+                  {u.avatar ? <img src={u.avatar} alt="" /> : <span className="avatar-ph" />}
+                  {u.name}
+                </span>
+                <span className="amount">${u.balance.toLocaleString()}</span>
+              </div>
+            ))}
           </div>
-          <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '4px' }}>
-            Average Balance
-          </div>
-        </div>
-
-        <div className="glass-card">
-          <div style={{ fontSize: '2rem', marginBottom: '8px' }}>👥</div>
-          <div style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text-primary)' }}>
-            {bankData.totalUsers.toLocaleString()}
-          </div>
-          <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '4px' }}>
-            Active Accounts
-          </div>
-        </div>
-
-        <div className="glass-card">
-          <h2 style={{ fontSize: '1.1rem', marginBottom: '16px', color: 'var(--text-primary)' }}>
-            🏆 Richest Users
-          </h2>
-          {bankData.topUsers.length === 0 ? (
-            <p style={{ color: 'var(--text-secondary)', textAlign: 'center', padding: '20px 0' }}>
-              No data available yet.
-            </p>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {bankData.topUsers.map((user, index) => (
-                <div key={user.id} style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '12px 16px',
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  borderRadius: '12px'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ fontSize: '1.3rem' }}>
-                      {medals[index] || `#${index + 1}`}
-                    </span>
-                    <span style={{ fontWeight: '600', color: 'var(--text-primary)', fontSize: '0.9rem' }}>
-                      User {user.id.toString().substring(0, 8)}...
-                    </span>
-                  </div>
-                  <span style={{
-                    fontWeight: '700',
-                    color: '#10b981',
-                    fontSize: '0.95rem'
-                  }}>
-                    ${user.balance.toLocaleString()}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </div>
   );

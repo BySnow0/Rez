@@ -1,11 +1,27 @@
 const updates = [
     {
+        id: 12,
+        title: "Rez 3.0 — Security First",
+        date: "Dec 1, 2026",
+        tag: "Major Update",
+        color: "#ed4245",
+        description: "Rez is now a security bot: anti-nuke, anti-raid, AutoMod with scam-link detection, captcha verification, server logs and numbered moderation cases. Run /setup to turn it all on."
+    },
+    {
+        id: 13,
+        title: "Slash Commands & Persistent Data",
+        date: "Dec 1, 2026",
+        tag: "System",
+        color: "#5865F2",
+        description: "Every command works as /slash or with !. Tickets, giveaways and temp bans now survive restarts, the shop items actually work, and levels are per server."
+    },
+    {
         id: 11,
         title: "Interactive Discord Menus",
         date: "Mar 3, 2026",
         tag: "Feature",
         color: "#5865F2",
-        description: "Commands now use Discord's native UI: dropdown shop, category help selector, and quick-action buttons on work and daily rewards."
+        description: "Commands now use Discord's native UI: a dropdown shop and a category selector in help."
     },
     {
         id: 10,

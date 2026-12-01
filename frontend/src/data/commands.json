@@ -1,0 +1,667 @@
+[
+  {
+    "name": "/blackjack",
+    "usage": "!blackjack <bet>",
+    "description": "Play blackjack against the dealer.",
+    "category": "Casino",
+    "role": "user"
+  },
+  {
+    "name": "/coinflip",
+    "usage": "!coinflip <bet> [\"heads\"|\"tails\"=heads]",
+    "description": "Double or nothing on a coin flip.",
+    "category": "Casino",
+    "role": "user"
+  },
+  {
+    "name": "/roulette",
+    "usage": "!roulette <bet> <choice>",
+    "description": "Bet on a colour, odd/even or a number.",
+    "category": "Casino",
+    "role": "user"
+  },
+  {
+    "name": "/slots",
+    "usage": "!slots <bet>",
+    "description": "Spin the slot machine.",
+    "category": "Casino",
+    "role": "user"
+  },
+  {
+    "name": "/balance",
+    "usage": "!balance [member]",
+    "description": "Check a wallet.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/buy",
+    "usage": "!buy <item>",
+    "description": "Buy an item from the shop.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/daily",
+    "usage": "!daily",
+    "description": "Claim $300–600 every 24h.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/fish",
+    "usage": "!fish",
+    "description": "Go fishing (needs a Fishing Rod, every 10 min).",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/inventory",
+    "usage": "!inventory [member]",
+    "description": "See owned items.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/mine",
+    "usage": "!mine",
+    "description": "Go mining (needs a Pickaxe, every 10 min).",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/pay",
+    "usage": "!pay <member> <amount>",
+    "description": "Send money to someone.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/profile",
+    "usage": "!profile [member]",
+    "description": "Wallet, level and items at a glance.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/richest",
+    "usage": "!richest",
+    "description": "Top 10 wealthiest users.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/rob",
+    "usage": "!rob <member>",
+    "description": "Try to rob someone (45% chance, every 10 min).",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/shop",
+    "usage": "!shop",
+    "description": "Browse and buy items.",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/work",
+    "usage": "!work",
+    "description": "Earn $50–200 (every 30 min).",
+    "category": "Economy",
+    "role": "user"
+  },
+  {
+    "name": "/giveaway end",
+    "usage": "!giveaway end [message_id]",
+    "description": "End a giveaway now.",
+    "category": "Giveaways",
+    "role": "admin"
+  },
+  {
+    "name": "/giveaway list",
+    "usage": "!giveaway list",
+    "description": "Running giveaways in this server.",
+    "category": "Giveaways",
+    "role": "admin"
+  },
+  {
+    "name": "/giveaway reroll",
+    "usage": "!giveaway reroll <message_id>",
+    "description": "Pick a new winner for a finished giveaway.",
+    "category": "Giveaways",
+    "role": "admin"
+  },
+  {
+    "name": "/giveaway start",
+    "usage": "!giveaway <duration> [winners=1] <prize>",
+    "description": "Start a giveaway.",
+    "category": "Giveaways",
+    "role": "admin"
+  },
+  {
+    "name": "/leaderboard",
+    "usage": "!leaderboard",
+    "description": "Top 10 members by XP in this server.",
+    "category": "Levels",
+    "role": "user"
+  },
+  {
+    "name": "/level",
+    "usage": "!level [member]",
+    "description": "Show level and progress.",
+    "category": "Levels",
+    "role": "user"
+  },
+  {
+    "name": "/ban",
+    "usage": "!ban <user> [duration] [reason=No reason given]",
+    "description": "Ban a user, optionally for a limited time.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/case",
+    "usage": "!case <case_id>",
+    "description": "Look up a single case by number.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/clearwarns",
+    "usage": "!clearwarns <member>",
+    "description": "Clear all active warnings for a member.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/delwarn",
+    "usage": "!delwarn <case_id>",
+    "description": "Clear one warning by case number.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/kick",
+    "usage": "!kick <member> [reason=No reason given]",
+    "description": "Kick a member.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/lock",
+    "usage": "!lock [channel]",
+    "description": "Stop @everyone from talking in a channel.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/lockdown",
+    "usage": "!lockdown [reason=Emergency lockdown]",
+    "description": "Lock every text channel in the server.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/nick",
+    "usage": "!nick <member> [nickname]",
+    "description": "Change or reset a member's nickname.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/purge",
+    "usage": "!purge <amount> [member] [bots=False]",
+    "description": "Bulk delete messages, optionally filtered.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/role",
+    "usage": "!role <member> <role>",
+    "description": "Give or take a role (toggles).",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/slowmode",
+    "usage": "!slowmode [duration=0]",
+    "description": "Set the channel slowmode.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/softban",
+    "usage": "!softban <member> [reason=No reason given]",
+    "description": "Ban and immediately unban to wipe a member's recent messages.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/timeout",
+    "usage": "!timeout <member> [duration=10m] [reason=No reason given]",
+    "description": "Time a member out (mute).",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/unban",
+    "usage": "!unban <user> [reason=No reason given]",
+    "description": "Unban a user by ID.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/unlock",
+    "usage": "!unlock [channel]",
+    "description": "Unlock a channel locked by Rez.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/unlockdown",
+    "usage": "!unlockdown",
+    "description": "Reopen every channel Rez locked.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/untimeout",
+    "usage": "!untimeout <member> [reason=No reason given]",
+    "description": "Remove a member's timeout.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/warn",
+    "usage": "!warn <member> [reason=No reason given]",
+    "description": "Warn a member (too many warnings = automatic punishment).",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "/warnings",
+    "usage": "!warnings <member>",
+    "description": "Show a member's moderation history.",
+    "category": "Moderation",
+    "role": "admin"
+  },
+  {
+    "name": "!addmoney",
+    "usage": "!addmoney <user> <amount>",
+    "description": "Give money.",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "!botstats",
+    "usage": "!botstats",
+    "description": "Internal statistics.",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "!reload",
+    "usage": "!reload <extension>",
+    "description": "Reload a cog, e.g. reload moderation.",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "!removemoney",
+    "usage": "!removemoney <user> <amount>",
+    "description": "Take money.",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "!resetuser",
+    "usage": "!resetuser <user>",
+    "description": "Wipe a user's economy, items and levels.",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "!setbalance",
+    "usage": "!setbalance <user> <amount>",
+    "description": "Set an exact balance.",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "!setlevel",
+    "usage": "!setlevel <member> <level>",
+    "description": "Set a member's level in this server.",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "!sync",
+    "usage": "!sync [scope=global]",
+    "description": "Sync slash commands (global, or 'here' for this server).",
+    "category": "Owner",
+    "role": "owner"
+  },
+  {
+    "name": "/antinuke bots",
+    "usage": "!antinuke bots <enabled>",
+    "description": "Block bots added by non-whitelisted users.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antinuke disable",
+    "usage": "!antinuke disable",
+    "description": "Turn anti-nuke off.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antinuke enable",
+    "usage": "!antinuke enable",
+    "description": "Turn anti-nuke on.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antinuke limit",
+    "usage": "!antinuke limit <actions> <seconds>",
+    "description": "Set how many destructive actions are allowed per time window.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antinuke punishment",
+    "usage": "!antinuke punishment <\"strip\"|\"kick\"|\"ban\">",
+    "description": "Choose what happens to a nuker.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antinuke status",
+    "usage": "!antinuke",
+    "description": "Show anti-nuke protection settings.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antinuke whitelist",
+    "usage": "!antinuke whitelist <\"add\"|\"remove\"|\"list\"> [user]",
+    "description": "Manage users anti-nuke trusts.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antiraid accountage",
+    "usage": "!antiraid accountage <days>",
+    "description": "Kick brand-new accounts on join.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antiraid action",
+    "usage": "!antiraid action <\"lockdown\"|\"kick\"> [minutes=10]",
+    "description": "Choose what raid mode does.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antiraid disable",
+    "usage": "!antiraid disable",
+    "description": "Turn anti-raid off.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antiraid enable",
+    "usage": "!antiraid enable",
+    "description": "Turn anti-raid on.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antiraid end",
+    "usage": "!antiraid end",
+    "description": "End raid mode now and unlock channels.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antiraid limit",
+    "usage": "!antiraid limit <joins> <seconds>",
+    "description": "Set the join-flood trigger.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/antiraid status",
+    "usage": "!antiraid",
+    "description": "Show anti-raid settings.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod badwords",
+    "usage": "!automod badwords <\"add\"|\"remove\"|\"list\"> [word]",
+    "description": "Manage the banned words list.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod disable",
+    "usage": "!automod disable",
+    "description": "Turn AutoMod off.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod domains",
+    "usage": "!automod domains <\"add\"|\"remove\"|\"list\"> [domain]",
+    "description": "Domains allowed when the links filter is on.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod enable",
+    "usage": "!automod enable",
+    "description": "Turn AutoMod on.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod exemptchannel",
+    "usage": "!automod exemptchannel <\"add\"|\"remove\"> <channel>",
+    "description": "Channels AutoMod ignores.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod exemptrole",
+    "usage": "!automod exemptrole <\"add\"|\"remove\"> <role>",
+    "description": "Roles AutoMod ignores.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod filter",
+    "usage": "!automod filter <\"spam\"|\"duplicates\"|\"mentions\"|\"invites\"|\"links\"|\"caps\"|\"scam\"> <enabled>",
+    "description": "Turn a single filter on or off.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod limits",
+    "usage": "!automod limits [spam_messages] [spam_seconds] [max_mentions] [caps_percent]",
+    "description": "Tune AutoMod thresholds.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod punishment",
+    "usage": "!automod punishment <\"delete\"|\"warn\"|\"timeout\"> [minutes=10]",
+    "description": "Choose the AutoMod punishment.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/automod status",
+    "usage": "!automod",
+    "description": "Show AutoMod settings.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/verification disable",
+    "usage": "!verification disable",
+    "description": "Turn verification off.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/verification setup",
+    "usage": "!verification setup <role> [channel]",
+    "description": "Post the Verify panel and turn verification on.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/verification status",
+    "usage": "!verification",
+    "description": "Show verification settings.",
+    "category": "Security",
+    "role": "admin"
+  },
+  {
+    "name": "/config autorole",
+    "usage": "!config autorole [role]",
+    "description": "Give a role to everyone who joins.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/config levels",
+    "usage": "!config levels <enabled> [announce=True]",
+    "description": "Turn XP levels and level-up messages on or off.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/config logs",
+    "usage": "!config logs [channel]",
+    "description": "Set the security & moderation log channel.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/config prefix",
+    "usage": "!config prefix <prefix>",
+    "description": "Change the text-command prefix.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/config show",
+    "usage": "!config",
+    "description": "Show this server's Rez settings.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/config warnings",
+    "usage": "!config warnings <threshold> <\"timeout\"|\"kick\"|\"ban\"> [minutes=60]",
+    "description": "Set what happens after too many warnings.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/security",
+    "usage": "!security",
+    "description": "Security score and what to fix next.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/setup",
+    "usage": "!setup [log_channel]",
+    "description": "Turn on recommended protection in one step.",
+    "category": "Setup",
+    "role": "admin"
+  },
+  {
+    "name": "/ticket add",
+    "usage": "!ticket add <member>",
+    "description": "Add someone to this ticket.",
+    "category": "Tickets",
+    "role": "admin"
+  },
+  {
+    "name": "/ticket close",
+    "usage": "!ticket close",
+    "description": "Close the current ticket.",
+    "category": "Tickets",
+    "role": "user"
+  },
+  {
+    "name": "/ticket open",
+    "usage": "!ticket [reason=No reason given]",
+    "description": "Open a private support ticket.",
+    "category": "Tickets",
+    "role": "user"
+  },
+  {
+    "name": "/ticket panel",
+    "usage": "!ticket panel [channel] [staff_role] [category]",
+    "description": "Post a ticket panel with an Open button.",
+    "category": "Tickets",
+    "role": "admin"
+  },
+  {
+    "name": "/ticket remove",
+    "usage": "!ticket remove <member>",
+    "description": "Remove someone from this ticket.",
+    "category": "Tickets",
+    "role": "admin"
+  },
+  {
+    "name": "/avatar",
+    "usage": "!avatar [user]",
+    "description": "Show someone's avatar.",
+    "category": "Utility",
+    "role": "user"
+  },
+  {
+    "name": "/help",
+    "usage": "!help",
+    "description": "Browse every command.",
+    "category": "Utility",
+    "role": "user"
+  },
+  {
+    "name": "/invite",
+    "usage": "!invite",
+    "description": "Add Rez to another server.",
+    "category": "Utility",
+    "role": "user"
+  },
+  {
+    "name": "/ping",
+    "usage": "!ping",
+    "description": "Bot latency.",
+    "category": "Utility",
+    "role": "user"
+  },
+  {
+    "name": "/serverinfo",
+    "usage": "!serverinfo",
+    "description": "Information about this server.",
+    "category": "Utility",
+    "role": "user"
+  },
+  {
+    "name": "/userinfo",
+    "usage": "!userinfo [member]",
+    "description": "Information about a member.",
+    "category": "Utility",
+    "role": "user"
+  }
+]

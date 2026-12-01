@@ -9,3 +9,8 @@ node_modules/
 build/
 dist/
 *.log
+# Bot data
+backend/data/
+backend/bank_data.json
+backend/*.migrated
+.venv/

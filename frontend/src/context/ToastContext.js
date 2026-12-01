@@ -38,7 +38,7 @@ export const ToastProvider = ({ children }) => {
                         key={toast.id}
                         className={`liquid-toast ${toast.show ? 'show' : ''}`}
                     >
-                        <span className="toast-icon">✨</span>
+                        <span className="toast-icon">{toast.type === 'error' ? '!' : '✓'}</span>
                         {toast.message}
                     </div>
                 ))}

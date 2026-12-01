@@ -1,13 +1,5 @@
-# Discord Bot
-discord.py==2.3.2
-
-# Environment Variables
-python-dotenv==1.0.0
-
-# API Server
-flask==3.0.0
-flask-cors==4.0.0
-
-# MongoDB
-pymongo==4.6.1
-dnspython==2.4.2
+discord.py>=2.5,<3
+aiosqlite>=0.20
+flask>=3.0
+flask-cors>=4.0
+python-dotenv>=1.0
