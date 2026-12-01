@@ -163,21 +163,21 @@
   {
     "name": "/case",
     "usage": "!case <case_id>",
-    "description": "Look up a single case by number.",
+    "description": "Look up a past action by its number.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/clearwarns",
     "usage": "!clearwarns <member>",
-    "description": "Clear all active warnings for a member.",
+    "description": "Remove all of someone's warnings.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/delwarn",
     "usage": "!delwarn <case_id>",
-    "description": "Clear one warning by case number.",
+    "description": "Remove one warning.",
     "category": "Moderation",
     "role": "admin"
   },
@@ -191,98 +191,98 @@
   {
     "name": "/lock",
     "usage": "!lock [channel]",
-    "description": "Stop @everyone from talking in a channel.",
+    "description": "Stop people from talking in a channel.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/lockdown",
     "usage": "!lockdown [reason=Emergency lockdown]",
-    "description": "Lock every text channel in the server.",
+    "description": "Close every channel in an emergency.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/nick",
     "usage": "!nick <member> [nickname]",
-    "description": "Change or reset a member's nickname.",
+    "description": "Change someone's nickname.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/purge",
     "usage": "!purge <amount> [member] [bots=False]",
-    "description": "Bulk delete messages, optionally filtered.",
+    "description": "Delete many messages at once.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/role",
     "usage": "!role <member> <role>",
-    "description": "Give or take a role (toggles).",
+    "description": "Give or take away a role.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/slowmode",
     "usage": "!slowmode [duration=0]",
-    "description": "Set the channel slowmode.",
+    "description": "Make people wait between messages.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/softban",
     "usage": "!softban <member> [reason=No reason given]",
-    "description": "Ban and immediately unban to wipe a member's recent messages.",
+    "description": "Kick someone and delete their recent messages.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/timeout",
     "usage": "!timeout <member> [duration=10m] [reason=No reason given]",
-    "description": "Time a member out (mute).",
+    "description": "Mute someone for a while.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/unban",
     "usage": "!unban <user> [reason=No reason given]",
-    "description": "Unban a user by ID.",
+    "description": "Let a banned user back in.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/unlock",
     "usage": "!unlock [channel]",
-    "description": "Unlock a channel locked by Rez.",
+    "description": "Let people talk in a channel again.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/unlockdown",
     "usage": "!unlockdown",
-    "description": "Reopen every channel Rez locked.",
+    "description": "Open every channel again.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/untimeout",
     "usage": "!untimeout <member> [reason=No reason given]",
-    "description": "Remove a member's timeout.",
+    "description": "Unmute someone.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/warn",
     "usage": "!warn <member> [reason=No reason given]",
-    "description": "Warn a member (too many warnings = automatic punishment).",
+    "description": "Warn someone. Too many warnings = automatic punishment.",
     "category": "Moderation",
     "role": "admin"
   },
   {
     "name": "/warnings",
     "usage": "!warnings <member>",
-    "description": "Show a member's moderation history.",
+    "description": "See someone's warnings and punishments.",
     "category": "Moderation",
     "role": "admin"
   },
@@ -576,14 +576,14 @@
   {
     "name": "/security",
     "usage": "!security",
-    "description": "Security score and what to fix next.",
+    "description": "See how safe your server is and what to fix.",
     "category": "Setup",
     "role": "admin"
   },
   {
     "name": "/setup",
     "usage": "!setup [log_channel]",
-    "description": "Turn on recommended protection in one step.",
+    "description": "Turn on protection in one step.",
     "category": "Setup",
     "role": "admin"
   },

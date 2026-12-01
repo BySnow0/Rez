@@ -60,7 +60,7 @@ class Settings(commands.Cog):
     @commands.has_permissions(manage_guild=True)
     @app_commands.default_permissions(manage_guild=True)
     async def security(self, ctx: commands.Context):
-        """Security score and what to fix next."""
+        """See how safe your server is and what to fix."""
         score, good, todo = await self._score(ctx.guild)
         color = OK if score >= 80 else WARN if score >= 50 else DANGER
         bar = "█" * (score // 10) + "░" * (10 - score // 10)
@@ -80,7 +80,7 @@ class Settings(commands.Cog):
     @app_commands.default_permissions(administrator=True)
     @app_commands.describe(log_channel="Existing channel for logs (a private #rez-logs is created otherwise)")
     async def setup_cmd(self, ctx: commands.Context, log_channel: Optional[discord.TextChannel] = None):
-        """Turn on recommended protection in one step."""
+        """Turn on protection in one step."""
         await ctx.defer()
         guild = ctx.guild
         cfg = await self.bot.get_config(guild.id)

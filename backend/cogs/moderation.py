@@ -90,7 +90,7 @@ class Moderation(commands.Cog):
     @app_commands.default_permissions(moderate_members=True)
     @app_commands.describe(member="Who to warn", reason="Why")
     async def warn(self, ctx: commands.Context, member: discord.Member, *, reason: str = "No reason given"):
-        """Warn a member (too many warnings = automatic punishment)."""
+        """Warn someone. Too many warnings = automatic punishment."""
         ensure_can_act(ctx, member)
         case_id = await self._record(ctx.guild, member, ctx.author, "warn", reason)
         await self._dm(member, ctx.guild, "warned", reason)
@@ -107,7 +107,7 @@ class Moderation(commands.Cog):
     @commands.has_permissions(moderate_members=True)
     @app_commands.default_permissions(moderate_members=True)
     async def warnings(self, ctx: commands.Context, member: discord.Member):
-        """Show a member's moderation history."""
+        """See someone's warnings and punishments."""
         rows = await self.bot.db.user_cases(ctx.guild.id, member.id)
         active = await self.bot.db.active_warnings(ctx.guild.id, member.id)
         e = embed(title=f"History · {member.display_name}")
@@ -126,7 +126,7 @@ class Moderation(commands.Cog):
     @commands.has_permissions(moderate_members=True)
     @app_commands.default_permissions(moderate_members=True)
     async def case(self, ctx: commands.Context, case_id: int):
-        """Look up a single case by number."""
+        """Look up a past action by its number."""
         r = await self.bot.db.get_case(ctx.guild.id, case_id)
         if not r:
             await self._reply(ctx, f"Case #{case_id} not found.", DANGER)
@@ -144,7 +144,7 @@ class Moderation(commands.Cog):
     @commands.has_permissions(moderate_members=True)
     @app_commands.default_permissions(moderate_members=True)
     async def delwarn(self, ctx: commands.Context, case_id: int):
-        """Clear one warning by case number."""
+        """Remove one warning."""
         ok = await self.bot.db.deactivate_case(ctx.guild.id, case_id)
         await self._reply(ctx, f"Case #{case_id} cleared." if ok else f"Case #{case_id} isn't an active case.",
                           OK if ok else DANGER)
@@ -154,7 +154,7 @@ class Moderation(commands.Cog):
     @commands.has_permissions(moderate_members=True)
     @app_commands.default_permissions(moderate_members=True)
     async def clearwarns(self, ctx: commands.Context, member: discord.Member):
-        """Clear all active warnings for a member."""
+        """Remove all of someone's warnings."""
         n = await self.bot.db.clear_warnings(ctx.guild.id, member.id)
         await self._reply(ctx, f"Cleared **{n}** warning(s) for {member.mention}.")
 
@@ -167,7 +167,7 @@ class Moderation(commands.Cog):
     @app_commands.describe(member="Who to time out", duration="e.g. 10m, 2h, 1d (max 28d)", reason="Why")
     async def timeout(self, ctx: commands.Context, member: discord.Member, duration: str = "10m",
                       *, reason: str = "No reason given"):
-        """Time a member out (mute)."""
+        """Mute someone for a while."""
         ensure_can_act(ctx, member)
         seconds = parse_duration(duration)
         if not seconds or seconds > MAX_TIMEOUT:
@@ -184,7 +184,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(moderate_members=True)
     @app_commands.default_permissions(moderate_members=True)
     async def untimeout(self, ctx: commands.Context, member: discord.Member, *, reason: str = "No reason given"):
-        """Remove a member's timeout."""
+        """Unmute someone."""
         await member.timeout(None, reason=f"{ctx.author}: {reason}")
         await self._record(ctx.guild, member, ctx.author, "untimeout", reason)
         await self._reply(ctx, f"{member.mention} can talk again.")
@@ -233,7 +233,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(ban_members=True)
     @app_commands.default_permissions(ban_members=True)
     async def softban(self, ctx: commands.Context, member: discord.Member, *, reason: str = "No reason given"):
-        """Ban and immediately unban to wipe a member's recent messages."""
+        """Kick someone and delete their recent messages."""
         ensure_can_act(ctx, member)
         await self._dm(member, ctx.guild, "kicked (softban)", reason)
         await ctx.guild.ban(member, reason=f"{ctx.author}: softban — {reason}", delete_message_seconds=7 * 86400)
@@ -247,7 +247,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(ban_members=True)
     @app_commands.default_permissions(ban_members=True)
     async def unban(self, ctx: commands.Context, user: discord.User, *, reason: str = "No reason given"):
-        """Unban a user by ID."""
+        """Let a banned user back in."""
         try:
             await ctx.guild.unban(user, reason=f"{ctx.author}: {reason}")
         except discord.NotFound:
@@ -287,7 +287,7 @@ class Moderation(commands.Cog):
                            bots="Only messages from bots")
     async def purge(self, ctx: commands.Context, amount: commands.Range[int, 1, 500],
                     member: Optional[discord.Member] = None, bots: bool = False):
-        """Bulk delete messages, optionally filtered."""
+        """Delete many messages at once."""
         await ctx.defer(ephemeral=True)
 
         def check(m: discord.Message) -> bool:
@@ -315,7 +315,7 @@ class Moderation(commands.Cog):
     @app_commands.default_permissions(manage_channels=True)
     @app_commands.describe(duration="e.g. 5s, 1m, 0 to turn off (max 6h)")
     async def slowmode(self, ctx: commands.Context, duration: str = "0"):
-        """Set the channel slowmode."""
+        """Make people wait between messages."""
         seconds = 0 if duration.strip() in ("0", "off") else parse_duration(duration if not duration.isdigit() else duration + "s")
         if seconds is None or seconds > 21600:
             await self._reply(ctx, "Use something like `5s`, `1m` or `0` (max 6h).", DANGER)
@@ -329,7 +329,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(manage_roles=True)
     @app_commands.default_permissions(manage_channels=True)
     async def lock(self, ctx: commands.Context, channel: Optional[discord.TextChannel] = None):
-        """Stop @everyone from talking in a channel."""
+        """Stop people from talking in a channel."""
         channel = channel or ctx.channel
         done = await lockdown.lock_channel(self.bot.db, channel, f"Locked by {ctx.author}")
         await self._reply(ctx, f"🔒 {channel.mention} locked." if done else f"{channel.mention} is already locked.",
@@ -341,7 +341,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(manage_roles=True)
     @app_commands.default_permissions(manage_channels=True)
     async def unlock(self, ctx: commands.Context, channel: Optional[discord.TextChannel] = None):
-        """Unlock a channel locked by Rez."""
+        """Let people talk in a channel again."""
         channel = channel or ctx.channel
         done = await lockdown.unlock_channel(self.bot.db, channel, f"Unlocked by {ctx.author}")
         await self._reply(ctx, f"🔓 {channel.mention} unlocked." if done else "Rez didn't lock that channel.",
@@ -353,7 +353,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(manage_roles=True)
     @app_commands.default_permissions(manage_guild=True)
     async def lockdown_cmd(self, ctx: commands.Context, *, reason: str = "Emergency lockdown"):
-        """Lock every text channel in the server."""
+        """Close every channel in an emergency."""
         await ctx.defer()
         n = await lockdown.lock_guild(self.bot.db, ctx.guild, f"{ctx.author}: {reason}")
         await self.bot.security_event(ctx.guild, "manual_lockdown", ctx.author, f"Locked {n} channels — {reason}")
@@ -365,7 +365,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(manage_roles=True)
     @app_commands.default_permissions(manage_guild=True)
     async def unlockdown(self, ctx: commands.Context):
-        """Reopen every channel Rez locked."""
+        """Open every channel again."""
         await ctx.defer()
         n = await lockdown.unlock_guild(self.bot.db, ctx.guild, f"Unlocked by {ctx.author}")
         await self._reply(ctx, f"Lockdown lifted — **{n}** channels reopened.")
@@ -378,7 +378,7 @@ class Moderation(commands.Cog):
     @app_commands.default_permissions(manage_roles=True)
     @app_commands.describe(member="Member", role="Role to toggle")
     async def role(self, ctx: commands.Context, member: discord.Member, *, role: discord.Role):
-        """Give or take a role (toggles)."""
+        """Give or take away a role."""
         if role >= ctx.guild.me.top_role or role.managed:
             await self._reply(ctx, "I can't manage that role.", DANGER)
             return
@@ -398,7 +398,7 @@ class Moderation(commands.Cog):
     @commands.bot_has_permissions(manage_nicknames=True)
     @app_commands.default_permissions(manage_nicknames=True)
     async def nick(self, ctx: commands.Context, member: discord.Member, *, nickname: Optional[str] = None):
-        """Change or reset a member's nickname."""
+        """Change someone's nickname."""
         if member.id != ctx.author.id:
             ensure_can_act(ctx, member)
         await member.edit(nick=nickname[:32] if nickname else None, reason=f"By {ctx.author}")

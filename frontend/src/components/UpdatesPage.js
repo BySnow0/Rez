@@ -15,14 +15,14 @@ const UpdatesPage = () => {
                     padding: '0'
                 }}
             >
-                <h1 style={{ fontSize: '2rem', marginBottom: '10px', color: 'white' }}>History of Changes</h1>
+                <h1 style={{ fontSize: '2rem', marginBottom: '10px', color: 'white' }}>What’s new</h1>
                 <p style={{ color: 'var(--text-secondary)' }}>
-                    Track all the latest updates and improvements to Rez Bot.
+                    The latest changes to Rez.
                 </p>
             </TiltCard>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                {updates.map(update => (
+                {updates.slice(0, 6).map(update => (
                     <TiltCard key={update.id} className="glass-card" style={{
                         background: '#0a0a0a',
                         border: '1px solid #202020',

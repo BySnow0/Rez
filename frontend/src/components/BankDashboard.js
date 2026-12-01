@@ -32,8 +32,7 @@ const BankDashboard = () => {
       <div className="glass-card">
         <h1 className="text-gradient" style={{ fontSize: '2.2rem', marginBottom: '8px' }}>Economy</h1>
         <p className="muted" style={{ margin: 0 }}>
-          One wallet across every server. Earn with <span className="cmd-chip" style={{ margin: 0 }}>/work</span>{' '}
-          <span className="cmd-chip" style={{ margin: 0 }}>/daily</span>, spend it in the shop or the casino.
+          Your coins work in every server. Earn them with /work and /daily, spend them in /shop or the casino.
         </p>
       </div>
 

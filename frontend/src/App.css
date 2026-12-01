@@ -766,3 +766,61 @@ h3 {
   .btn-row { flex-direction: column; }
   .hero-row { gap: 14px; }
 }
+
+/* Compact command rows */
+.cmd-list { display: flex; flex-direction: column; }
+
+.cmd-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.cmd-row:hover { background: rgba(255, 255, 255, 0.05); }
+
+.cmd-row .cmd-name {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.cmd-row .cmd-desc { color: var(--text-secondary); font-size: 0.86rem; line-height: 1.4; }
+
+.staff-tag {
+  margin-left: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #f0b232;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cmd-more {
+  margin-left: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.cmd-options {
+  margin: 2px 0 8px 12px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cmd-row.small { padding: 7px 10px; }
+.cmd-row.small .cmd-name { font-size: 0.82rem; font-weight: 600; }
+.cmd-row.small .cmd-desc { font-size: 0.8rem; }
