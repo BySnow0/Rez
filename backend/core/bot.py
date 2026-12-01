@@ -217,7 +217,8 @@ class RezBot(commands.Bot):
                 slash = f"/{cmd.qualified_name}"
             out.append({
                 "name": slash,
-                "usage": f"{config.DEFAULT_PREFIX}{cmd.qualified_name} {cmd.signature}".strip(),
+                "usage": f"{config.DEFAULT_PREFIX}{cmd.qualified_name} "
+                         f"{cmd.signature.replace(chr(34), '').replace('|', '/')}".strip(),
                 "description": cmd.short_doc or "",
                 "category": getattr(cog, "CATEGORY", "Other"),
                 "role": role,

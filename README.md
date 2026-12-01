@@ -1,50 +1,62 @@
-<div align="center">
+# Rez
 
-# REZ ECOSYSTEM
-**High-Performance Security and Economic Infrastructure**
+**The security-first Discord bot.** Rez stops nukes, raids, spam and scam links — and still brings
+moderation, tickets, giveaways, an economy, a casino and levels. Every command works as a `/slash`
+command or with the `!` prefix.
 
-![Rez Bot](frontend/public/images/bot_icon.jpg)
+## Features
 
-[![System Status](https://img.shields.io/badge/SYSTEM-OPERATIONAL-34c759?style=flat-square)](#)
-[![Backend Runtime](https://img.shields.io/badge/BACKEND-PYTHON_3.10+-3776ab?style=flat-square&logo=python&logoColor=white)](#)
-[![Interface](https://img.shields.io/badge/INTERFACE-LIQUID_BLACK-000000?style=flat-square)](#)
+| Area | What it does |
+| :--- | :--- |
+| **Anti-nuke** | Watches the audit log; anyone (even an admin) who mass-deletes channels/roles, mass-bans, spams webhooks, etc. gets their dangerous roles stripped (or kicked/banned). The owner is DMed. Only the server owner can change it. |
+| **Anti-raid** | Join-flood detection → raid mode (lock every channel or kick raiders), auto-ends. Optional account-age gate. |
+| **AutoMod** | Spam, repeated messages, mass mentions, invites, links (with allow-list), caps, banned words, fake Discord/Steam/Nitro domains. Delete, warn or timeout. |
+| **Verification** | Verify button + captcha modal gives the member role. |
+| **Moderation** | Numbered cases per server, warn thresholds, timeouts, kick, ban, temp-ban, softban, purge with filters, lock/lockdown, role & nick tools. |
+| **Logs** | Deleted/edited messages, joins/leaves, bans, role & permission changes, ticket transcripts, every security action. |
+| **Setup** | `/setup` turns on the recommended protection in one step; `/security` gives a 0–100 score and what to fix. |
+| **Community** | Button tickets and giveaways (survive restarts), global economy with a working shop, casino (button blackjack), per-server XP. |
 
-[Deployment Invite](https://your-invite-link.com) • [Management Dashboard](https://your-netlify-link.app) • [Technical Documentation](#)
+## Project layout
 
-</div>
+```
+backend/            Python bot + read-only API
+  main.py           entry point
+  api.py            Flask API for the dashboard (serves a snapshot the bot refreshes every 20s)
+  core/             bot class, SQLite storage, config, helpers, lockdown
+  cogs/             features (security/, moderation, settings, tickets, giveaways, economy, casino, levels, ...)
+  tools/export_commands.py   regenerates frontend/src/data/commands.json
+frontend/           React dashboard (Create React App)
+```
 
----
+## Running locally
 
-## System Abstract
-Rez is an integrated Discord ecosystem designed for high-availability environments. It facilitates a modular **Security Engine** and a scalable **Economic Framework**, providing real-time telemetry through a proprietary **Liquid Black** terminal interface.
+**Bot** (Python 3.10+):
 
-## Core Architecture
-The ecosystem is partitioned into four primary modules to ensure separation of concerns and system stability:
+```bash
+cd backend
+python -m venv .venv && .venv/Scripts/activate      # or reuse an existing venv
+pip install -r requirements.txt
+cp .env.example .env                                # then put your DISCORD_TOKEN in .env
+python main.py
+```
 
-* **Security Module:** Implements automated moderation protocols, anti-spam heuristics, and audit logging.
-* **Economic Engine:** Manages multi-currency persistence and global analytical rankings.
-* **Liquid Dashboard:** A low-latency web interface for real-time system monitoring and configuration.
-* **Bridge API:** A dedicated RESTful gateway built on Flask, facilitating secure communication between the Discord core and the frontend.
+In the [Discord Developer Portal](https://discord.com/developers/applications) enable the
+**Server Members** and **Message Content** intents. Set `DEV_GUILD_ID` in `.env` to see slash commands
+in your test server instantly (global sync can take a while).
 
-## Technical Specifications
-| Layer | Stack | Implementation Details |
-| :--- | :--- | :--- |
-| **Bot Core** | Python / Disnake | Asynchronous event-driven architecture. |
-| **Data Persistence** | Supabase / MongoDB | Hybrid PostgreSQL and NoSQL storage solutions. |
-| **API Gateway** | Flask / Flask-CORS | Secure RESTful bridge with CORS policy enforcement. |
-| **Frontend** | Vanilla JS / CSS3 | High-fidelity Bento-style UI (Liquid Black). |
+After inviting Rez, drag its role to the **top** of the role list — anti-nuke can only act on members below it.
 
-## Deployment & Configuration
-To initialize the Rez ecosystem within a production environment, follow the standardized protocol:
+**Dashboard:**
 
-1.  **Authorization:** Authenticate the service instance via the central dashboard.
-2.  **Telemetry Access:** Monitor system health and server metrics through the Web UI.
-3.  **Module Initialization:** Execute the `!setup` command within the target environment for automated configuration.
+```bash
+cd frontend
+npm install
+npm start          # http://localhost:3000, talks to the API on http://localhost:3001/api
+```
 
----
+Set `REACT_APP_API_URL` when the API is hosted somewhere else.
 
-<div align="center">
+Data is stored in `backend/data/rez.db` (SQLite). An old `backend/bank_data.json` is imported automatically on first start.
 
-**Project maintained by Snow099** *Advancing Discord infrastructure through modular design.*
-
-</div>
+After adding or changing commands, run `python backend/tools/export_commands.py` so the website's offline command list stays current.

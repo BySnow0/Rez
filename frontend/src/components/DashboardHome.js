@@ -8,7 +8,7 @@ import TiltCard from './TiltCard';
 import updates from '../data/UpdatesData';
 import { PROTECTIONS } from '../data/protections';
 
-const fmt = (n) => (typeof n === 'number' ? n.toLocaleString() : '—');
+const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : '—');
 
 const fetchHome = async () => {
   const [stats, status, security] = await Promise.all([api.getBotStats(), api.getBotStatus(), api.getSecurity()]);
@@ -33,9 +33,10 @@ const DashboardHome = () => {
             style={{ width: '84px', height: '84px', borderRadius: '20px', backgroundColor: '#18181b', flexShrink: 0 }}
           />
           <div>
-            <h1 className="sand-text" style={{ fontSize: '2rem', display: 'flex', alignItems: 'center', gap: '10px', margin: 0 }}>
-              Rez <span className="badge">Security</span>
-            </h1>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <h1 className="sand-text" style={{ fontSize: '2rem', margin: 0 }}>Rez</h1>
+              <span className="badge">Security</span>
+            </div>
             <div className="status-line" style={{ marginTop: '8px', color: online ? '#23a559' : '#ed4245' }}>
               <span className={`status-dot ${online ? 'status-dot-pulse' : ''}`} style={{ background: online ? '#23a559' : '#ed4245' }} />
               {loading ? 'Checking…' : online ? 'Online' : 'Offline'}

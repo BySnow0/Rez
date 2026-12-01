@@ -1,13 +1,9 @@
 @echo off
-echo Iniciando la aplicacion completa...
+REM Starts the bot (with its API) and the web dashboard.
+set PY=python
+if exist "%~dp0..\.venv\Scripts\python.exe" set PY="%~dp0..\.venv\Scripts\python.exe"
+if exist "%~dp0backend\.venv\Scripts\python.exe" set PY="%~dp0backend\.venv\Scripts\python.exe"
 
-REM Iniciar el backend en una ventana separada
-start "Backend Server" cmd /k "cd /d backend && "C:\Users\angel\AppData\Local\Python\pythoncore-3.14-64\python.exe" main.py"
-
-REM Esperar un momento para que el backend inicie
-timeout /t 5 /nobreak >nul
-
-REM Iniciar el frontend
-echo Iniciando el frontend...
-cd /d frontend
+start "Rez bot" cmd /k "cd /d "%~dp0backend" && %PY% main.py"
+cd /d "%~dp0frontend"
 npm start

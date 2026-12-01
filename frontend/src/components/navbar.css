@@ -159,3 +159,9 @@
   .nav-links { gap: 2px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
   .nav-item { padding: 8px 10px; font-size: 0.82rem; white-space: nowrap; }
 }
+
+@media (max-width: 560px) {
+  .glass-navbar { display: flex; width: calc(100vw - 16px); }
+  .nav-container { width: 100%; min-width: 0; }
+  .nav-links { flex: 1; min-width: 0; }
+}

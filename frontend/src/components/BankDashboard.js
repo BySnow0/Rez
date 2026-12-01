@@ -40,15 +40,15 @@ const BankDashboard = () => {
       <div className="glass-card">
         <div className="stat-row">
           <div className="stat-tile">
-            <div className="stat-number">${data.totalCoins.toLocaleString()}</div>
+            <div className="stat-number">${data.totalCoins.toLocaleString('en-US')}</div>
             <div className="stat-caption">In circulation</div>
           </div>
           <div className="stat-tile">
-            <div className="stat-number">${Math.round(data.averageBalance).toLocaleString()}</div>
+            <div className="stat-number">${Math.round(data.averageBalance).toLocaleString('en-US')}</div>
             <div className="stat-caption">Average wallet</div>
           </div>
           <div className="stat-tile">
-            <div className="stat-number">{data.totalUsers.toLocaleString()}</div>
+            <div className="stat-number">{data.totalUsers.toLocaleString('en-US')}</div>
             <div className="stat-caption">Wallets</div>
           </div>
         </div>
@@ -67,7 +67,7 @@ const BankDashboard = () => {
                   {u.avatar ? <img src={u.avatar} alt="" /> : <span className="avatar-ph" />}
                   {u.name}
                 </span>
-                <span className="amount">${u.balance.toLocaleString()}</span>
+                <span className="amount">${u.balance.toLocaleString('en-US')}</span>
               </div>
             ))}
           </div>

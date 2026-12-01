@@ -34,15 +34,15 @@ const SecurityPage = () => {
           <>
             <div className="stat-row">
               <div className="stat-tile">
-                <div className="stat-number">{loading ? '—' : (data?.total ?? 0).toLocaleString()}</div>
+                <div className="stat-number">{loading ? '—' : (data?.total ?? 0).toLocaleString('en-US')}</div>
                 <div className="stat-caption">Threats blocked</div>
               </div>
               <div className="stat-tile">
-                <div className="stat-number">{loading ? '—' : (data?.last24h ?? 0).toLocaleString()}</div>
+                <div className="stat-number">{loading ? '—' : (data?.last24h ?? 0).toLocaleString('en-US')}</div>
                 <div className="stat-caption">Last 24 hours</div>
               </div>
               <div className="stat-tile">
-                <div className="stat-number">{loading ? '—' : (data?.cases ?? 0).toLocaleString()}</div>
+                <div className="stat-number">{loading ? '—' : (data?.cases ?? 0).toLocaleString('en-US')}</div>
                 <div className="stat-caption">Moderation cases</div>
               </div>
             </div>
@@ -53,7 +53,7 @@ const SecurityPage = () => {
                   <div key={kind}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem' }}>
                       <span>{eventLabel(kind)}</span>
-                      <span className="muted" style={{ fontVariantNumeric: 'tabular-nums' }}>{n.toLocaleString()}</span>
+                      <span className="muted" style={{ fontVariantNumeric: 'tabular-nums' }}>{n.toLocaleString('en-US')}</span>
                     </div>
                     <div className="bar-track"><div className="bar-fill" style={{ width: `${(n / max) * 100}%` }} /></div>
                   </div>

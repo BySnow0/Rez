@@ -8,7 +8,7 @@
   },
   {
     "name": "/coinflip",
-    "usage": "!coinflip <bet> [\"heads\"|\"tails\"=heads]",
+    "usage": "!coinflip <bet> [heads/tails=heads]",
     "description": "Double or nothing on a coin flip.",
     "category": "Casino",
     "role": "user"
@@ -372,7 +372,7 @@
   },
   {
     "name": "/antinuke punishment",
-    "usage": "!antinuke punishment <\"strip\"|\"kick\"|\"ban\">",
+    "usage": "!antinuke punishment <strip/kick/ban>",
     "description": "Choose what happens to a nuker.",
     "category": "Security",
     "role": "admin"
@@ -386,7 +386,7 @@
   },
   {
     "name": "/antinuke whitelist",
-    "usage": "!antinuke whitelist <\"add\"|\"remove\"|\"list\"> [user]",
+    "usage": "!antinuke whitelist <add/remove/list> [user]",
     "description": "Manage users anti-nuke trusts.",
     "category": "Security",
     "role": "admin"
@@ -400,7 +400,7 @@
   },
   {
     "name": "/antiraid action",
-    "usage": "!antiraid action <\"lockdown\"|\"kick\"> [minutes=10]",
+    "usage": "!antiraid action <lockdown/kick> [minutes=10]",
     "description": "Choose what raid mode does.",
     "category": "Security",
     "role": "admin"
@@ -442,7 +442,7 @@
   },
   {
     "name": "/automod badwords",
-    "usage": "!automod badwords <\"add\"|\"remove\"|\"list\"> [word]",
+    "usage": "!automod badwords <add/remove/list> [word]",
     "description": "Manage the banned words list.",
     "category": "Security",
     "role": "admin"
@@ -456,7 +456,7 @@
   },
   {
     "name": "/automod domains",
-    "usage": "!automod domains <\"add\"|\"remove\"|\"list\"> [domain]",
+    "usage": "!automod domains <add/remove/list> [domain]",
     "description": "Domains allowed when the links filter is on.",
     "category": "Security",
     "role": "admin"
@@ -470,21 +470,21 @@
   },
   {
     "name": "/automod exemptchannel",
-    "usage": "!automod exemptchannel <\"add\"|\"remove\"> <channel>",
+    "usage": "!automod exemptchannel <add/remove> <channel>",
     "description": "Channels AutoMod ignores.",
     "category": "Security",
     "role": "admin"
   },
   {
     "name": "/automod exemptrole",
-    "usage": "!automod exemptrole <\"add\"|\"remove\"> <role>",
+    "usage": "!automod exemptrole <add/remove> <role>",
     "description": "Roles AutoMod ignores.",
     "category": "Security",
     "role": "admin"
   },
   {
     "name": "/automod filter",
-    "usage": "!automod filter <\"spam\"|\"duplicates\"|\"mentions\"|\"invites\"|\"links\"|\"caps\"|\"scam\"> <enabled>",
+    "usage": "!automod filter <spam/duplicates/mentions/invites/links/caps/scam> <enabled>",
     "description": "Turn a single filter on or off.",
     "category": "Security",
     "role": "admin"
@@ -498,7 +498,7 @@
   },
   {
     "name": "/automod punishment",
-    "usage": "!automod punishment <\"delete\"|\"warn\"|\"timeout\"> [minutes=10]",
+    "usage": "!automod punishment <delete/warn/timeout> [minutes=10]",
     "description": "Choose the AutoMod punishment.",
     "category": "Security",
     "role": "admin"
@@ -568,7 +568,7 @@
   },
   {
     "name": "/config warnings",
-    "usage": "!config warnings <threshold> <\"timeout\"|\"kick\"|\"ban\"> [minutes=60]",
+    "usage": "!config warnings <threshold> <timeout/kick/ban> [minutes=60]",
     "description": "Set what happens after too many warnings.",
     "category": "Setup",
     "role": "admin"
